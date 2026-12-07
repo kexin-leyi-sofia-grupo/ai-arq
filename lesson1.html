@@ -120,7 +120,7 @@ padding-left:10px;margin-top:12px}
 border-radius:var(--radius);overflow:hidden;margin-top:14px}
 .swot div{padding:16px 18px;border:.5px solid var(--line)}
 .swot h4{font-size:12px;letter-spacing:.14em;color:var(--blue);margin-bottom:6px}
-.swot li{font-size:13px;margin-left:18px}
+.swot li{font-size:13.5px;margin-left:18px;margin-bottom:8px;line-height:1.55}
 /* 页脚 / FOOTER */
 footer{background:var(--blue);color:#fff;text-align:center;padding:30px 20px;
 font-size:13px}
@@ -147,6 +147,7 @@ footer p{opacity:.9;max-width:70ch;margin:0 auto}
 .sm-panel{transition:none}
 }
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
 
@@ -209,7 +210,7 @@ footer p{opacity:.9;max-width:70ch;margin:0 auto}
 <p class="lede">Grupo, sub-região, município e sítio.</p>
 <div class="duorow single">
 <!-- 配图：Barcelos镇中心地图+图钉 (本地图片，可替换) / IMAGE -->
-<figure class="mapa"><iframe title="Mapa de localização: Barcelos e o sítio da Travessa da Pia (Carapeços)" src="https://www.openstreetmap.org/export/embed.html?bbox=-8.7050%2C41.5150%2C-8.5600%2C41.6200&amp;layer=mapnik&amp;marker=41.5889%2C-8.6322" loading="lazy" style="display:block;width:100%;height:440px;border:0"></iframe><figcaption style="font-size:12px;color:#5C6470;padding:6px 10px">Marcador: centro do sítio (Travessa da Pia, Carapeços) · Barcelos a sul · <a href="https://www.openstreetmap.org/?mlat=41.5889&amp;mlon=-8.6322#map=13/41.5700/-8.6300">ver mapa maior</a> · © colaboradores do OpenStreetMap</figcaption></figure>
+<figure class="mapa"><div id="mapa-sitio" role="img" aria-label="Mapa de localização: Barcelos e o sítio da Travessa da Pia (Carapeços)" style="width:100%;height:440px;background:#E8EEF2"></div><figcaption style="font-size:12px;color:#5C6470;padding:6px 10px">Marcador: centro do sítio (Travessa da Pia, Carapeços) · Barcelos a sul · <a href="https://www.openstreetmap.org/?mlat=41.5889&amp;mlon=-8.6322#map=13/41.5700/-8.6300">ver mapa maior</a> · mapa © Esri e colaboradores do OpenStreetMap</figcaption></figure>
 </div>
 <div class="tbody">
 <ul>
@@ -324,16 +325,30 @@ footer p{opacity:.9;max-width:70ch;margin:0 auto}
 </div>
 <div class="tbody">
 <div class="swot">
-<div><h4>FORÇAS</h4><ul><li>Base pedra/eira do Tamel</li><li>Densidade 308,1 hab/km² (2021)</li></ul></div>
-<div><h4>FRAQUEZAS</h4><ul><li>Retração −3,02% (2011–2021)</li><li>Frio húmido</li></ul></div>
-<div><h4>OPORTUNIDADES</h4><ul><li>116 752 residentes (2021) + UNESCO</li><li>Passivo Csb (HDD18 1491)</li></ul></div>
-<div><h4>AMEAÇAS</h4><ul><li>Envelhecimento</li><li>Extremos: 38,6 °C, 92,9 mm/dia</li></ul></div>
+<div><h4>FORÇAS</h4><ul>
+<li><strong>Base pedra/eira do Tamel:</strong> o sítio tem granito e uma eira (laje onde se secavam cereais), que podem servir de base ao projeto. A eira pode funcionar como praça.</li>
+<li><strong>Densidade de 308,1 hab/km² (2021):</strong> o concelho é densamente povoado, o que significa que há procura e serviços por perto.</li>
+</ul></div>
+<div><h4>FRAQUEZAS</h4><ul>
+<li><strong>Retração de −3,02% (2011–2021):</strong> a população desceu de 120 391 para 116 752 residentes.</li>
+<li><strong>Frio húmido:</strong> a chuva anual ronda os 1147 mm e a humidade relativa 75–82%, por isso o edifício tem de ser desenhado para secar.</li>
+</ul></div>
+<div><h4>OPORTUNIDADES</h4><ul>
+<li><strong>116 752 residentes (2021) + UNESCO:</strong> Barcelos é Cidade Criativa da UNESCO (2017), ligada à olaria e ao figurado, o que dá identidade cultural e atrai pessoas.</li>
+<li><strong>Passivo Csb (HDD18 1491):</strong> o clima é Csb (mediterrânico com verão ameno) e o HDD18 mede os graus-dia de aquecimento a 18 °C. Com este valor moderado, estratégias passivas (ganhos solares a sul, massa de pedra, ventilação cruzada) podem dispensar equipamentos pesados.</li>
+</ul></div>
+<div><h4>AMEAÇAS</h4><ul>
+<li><strong>Envelhecimento:</strong> a população envelhece e perde gente jovem.</li>
+<li><strong>Extremos — 38,6 °C e 92,9 mm/dia:</strong> o calor máximo registado e a chuva intensa de um só dia obrigam a prever sombreamento, beirais largos e drenagem.</li>
+</ul></div>
 </div>
+<p><strong>V1, V2 e V3 — fases de verificação no terreno.</strong> Três etapas de trabalho de campo e validação, cada uma com um objetivo:</p>
 <ul>
-<li>V1: Limites, muros, eira, sequeiro, beiral/telha, caleiras/poço + 8 fotos com GPS – decide A vs B.</li>
-<li>V2: Cotas, humidade, REN/cheia, permeabilidade, sondagem – dimensiona dreno/retenção/soleira.</li>
-<li>V3: Sol/vento/ruído durante 2–4 semanas + medir serviços + falar com artesão – valida o programa.</li>
+<li><strong>V1 (levantamento):</strong> registar limites, muros, eira, espigueiro, beiral/telha, caleiras e poço, com 8 fotografias com GPS. Serve para decidir entre as opções A e B do projeto, as duas hipóteses de volumetria e programa.</li>
+<li><strong>V2 (água e terreno):</strong> medir cotas e humidade, verificar a situação em zona REN (Reserva Ecológica Nacional) e o risco de cheia, avaliar a permeabilidade e fazer uma sondagem. Serve para dimensionar o dreno, a retenção de água e a soleira elevada, porque o terreno tem risco de acumulação de água (ribeira de Tamel e escorrência da encosta).</li>
+<li><strong>V3 (conforto e programa):</strong> observar o sol, o vento e o ruído durante 2–4 semanas, medir os serviços próximos e falar com um artesão local. Serve para validar o programa (o uso que o edifício vai ter), incluindo a ligação à tradição da olaria.</li>
 </ul>
+<blockquote><strong>Em resumo:</strong> o sítio tem matéria (pedra, eira) e um clima gerível, mas está num território que perde população e tem riscos associados à água. O projeto deve reabilitar e densificar por dentro, sem romper muros e eiras, e drenar antes de construir. As fases V1–V3 permitem confirmar no terreno o que os dados (INE, IPMA, PDM) indicam.</blockquote>
 </div>
 </section>
 </main>
@@ -401,6 +416,20 @@ if(!sm.contains(e.target))set(false);
 document.addEventListener('keydown',function(e){
 if(e.key==='Escape')set(false);
 });
+})();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+// MAPA DE LOCALIZAÇÃO (Leaflet + mosaicos Esri World Street Map) — funciona online e ao abrir o ficheiro localmente
+(function(){
+if(!window.L)return;
+var sitio=[41.5889,-8.6322];
+var m=L.map('mapa-sitio',{scrollWheelZoom:false}).setView([41.562,-8.625],12);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{
+maxZoom:19,
+attribution:'Mapa &copy; Esri, HERE, Garmin, &copy; colaboradores do OpenStreetMap'
+}).addTo(m);
+L.marker(sitio).addTo(m).bindTooltip('Travessa da Pia · Carapeços',{permanent:true,direction:'right',offset:[10,-14]});
 })();
 </script>
 </body>
