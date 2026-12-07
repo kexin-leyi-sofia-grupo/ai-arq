@@ -175,6 +175,11 @@ a{color:#3e3834}a:hover{color:#000}
 </footer>
 </div>
 </x-dc>
+<!-- 2.º PAINEL: Implantação e fichas técnicas (pasta painel2/) -->
+<iframe id="painel2" src="painel2/Fichas_v5.dc.html" title="Painel A1 · Implantação e fichas técnicas" scrolling="no" style="display:block;border:0;width:100%;height:141.6vw"></iframe>
+<script>
+(function(){var f=document.getElementById('painel2');function h(){f.style.height=Math.round(f.clientWidth*3179/2245)+'px';}window.addEventListener('resize',h);h();})();
+</script>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2245,"height":3179}}'>
 class Component extends DCLogic {
 renderVals() {
@@ -183,22 +188,13 @@ return {};
 }
 </script>
 <!-- Ajusta o painel à largura do ecrã (escala tudo por igual, sem mudar a composição) -->
-<style>html,body{overflow-x:hidden}</style>
+<style>html,body{overflow-x:hidden} .kele-paper{zoom:var(--fit,1)}</style>
 <script>
 (function(){
   var W=2245;
-  function fit(){
-    var p=document.querySelector('.kele-paper');
-    if(!p) return false;
-    var z=document.documentElement.clientWidth/W;
-    p.style.zoom=z;
-    var b=p.querySelector('.kele-back');
-    if(b) b.style.zoom=1/z;
-    return true;
-  }
-  window.addEventListener('resize',fit);
-  var n=0,t=setInterval(function(){ if(fit()||++n>100) clearInterval(t); },50);
-  new MutationObserver(fit).observe(document.body,{childList:true,subtree:true});
+  function fit(){document.documentElement.style.setProperty('--fit',document.documentElement.clientWidth/W);}
+  window.addEventListener('resize',fit);fit();
+  document.addEventListener('DOMContentLoaded',fit);window.addEventListener('load',fit);
 })();
 </script>
 <script>
