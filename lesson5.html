@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerPoint Prompt · Lesson 5</title>
+<style>
+:root{--blue:#1F3A5F;--green:#2E6B4F;--ink:#23272E;--muted:#5C6470;--line:#E2E6EB;--soft:#F4F6F8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Helvetica,Arial,"Segoe UI",sans-serif;color:var(--ink);line-height:1.7;background:#fff}
+.topnav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid var(--blue)}
+.topnav-inner{max-width:1120px;margin:0 auto;padding:0 24px 0 76px;height:62px;display:flex;align-items:center}
+.brand{font-weight:700;color:var(--blue);font-size:15px;letter-spacing:.06em;text-decoration:none}
+.brand span{color:var(--green)}
+header.hero{background:var(--blue);color:#fff;padding:72px 24px 56px}
+header.hero .in{max-width:1120px;margin:0 auto}
+header.hero p.k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-bottom:10px}
+header.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.1}
+main{max-width:1120px;margin:0 auto;padding:56px 24px}
+main h2{color:var(--blue);font-size:28px;border-left:6px solid var(--green);padding-left:14px;margin-bottom:14px}
+main p{color:var(--muted)}
+.guia-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.guia-top h2{margin-bottom:0}
+.dl{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 18px;border-radius:8px}
+.dl:hover{background:var(--green)}
+.guia{display:flex;flex-direction:column;align-items:center;gap:22px;background:var(--soft);padding:28px 16px;border-radius:10px}
+.guia img{display:block;width:100%;max-width:900px;height:auto;background:#fff;box-shadow:0 4px 18px rgba(10,22,38,.14)}
+footer{background:var(--blue);color:#fff;text-align:center;padding:30px 20px;font-size:13px}
+</style>
+<style>
+/* MENU HAMBÚRGUER (igual às Lessons 1 e 2) */
+.sidemenu{position:fixed;top:0;left:0;z-index:1000;min-height:62px;display:flex;align-items:center;padding:0 14px;overflow:visible;
+background:rgba(255,255,255,.92);border-radius:0 0 10px 0;font-family:Helvetica,Arial,"Segoe UI",sans-serif;line-height:1.4}
+.sidemenu .burger{width:34px;height:24px;display:flex;flex-direction:column;justify-content:space-between;background:none;border:0;padding:0;cursor:pointer}
+.sidemenu .burger span{display:block;height:3px;border-radius:2px;background:#1F3A5F;transition:background .2s ease}
+.sidemenu:hover .burger span,.sidemenu.open .burger span{background:#2E6B4F}
+.sidemenu .burger:focus-visible{outline:2px solid #2E6B4F;outline-offset:4px}
+.sm-panel{position:absolute;top:100%;left:0;width:min(340px,90vw);z-index:1001;background:#fff;border:1px solid #E2E6EB;border-left:none;
+border-radius:0 0 10px 0;box-shadow:0 16px 34px rgba(10,22,38,.18);padding:10px 0;opacity:0;visibility:hidden;transform:translateX(-18px);
+transition:opacity .28s ease,transform .28s ease,visibility .28s}
+.sidemenu:hover .sm-panel,.sidemenu:focus-within .sm-panel,.sidemenu.open .sm-panel{opacity:1;visibility:visible;transform:none}
+.sm-panel a{display:block;padding:12px 22px;text-decoration:none;color:#1F3A5F;font-size:17px;font-weight:700;letter-spacing:.01em;border:0}
+.sm-panel a:hover{background:#F4F6F8;color:#1F3A5F}
+.sm-panel a:focus-visible{outline:2px solid #2E6B4F;outline-offset:-2px}
+.sm-sub{display:block;font-size:12.5px;font-weight:400;color:#9AA3AD;margin-top:2px}
+.sm-panel a.here{background:#F4F6F8}
+@media (prefers-reduced-motion:reduce){.sm-panel{transition:none}}
+.sidemenu{background:transparent}
+.sm-panel a.sm-subitem{padding-left:44px}
+</style>
+</head>
+<body>
+<!-- MENU HAMBÚRGUER / SIDE MENU -->
+<div class="sidemenu" id="sidemenu">
+<button class="burger" type="button" aria-label="Abrir menu de lições" aria-expanded="false" aria-controls="sm-panel">
+<span></span><span></span><span></span>
+</button>
+<nav class="sm-panel" id="sm-panel" aria-label="Lições">
+<a href="index.html">Capa<span class="sm-sub">Início</span></a>
+<a href="lesson1.html">Barcelos Info<span class="sm-sub">Lesson 1</span></a>
+<a href="lesson2.html">AI Edited Imagens<span class="sm-sub">Lesson 2</span></a>
+<a href="lesson3.html">Enquadramento Técnico e Legal<span class="sm-sub">Lesson 3</span></a>
+<a href="Main.dc.html">Claude no Archicad<span class="sm-sub">Lesson 4</span></a>
+<a href="Main.dc.html" class="sm-subitem">Estilo 1<span class="sm-sub">Lesson 4 · Painel A1 e Implantação</span></a>
+<a href="estilo2.html" class="sm-subitem">Estilo 2<span class="sm-sub">Lesson 4 · Painéis 01 e 02 (azul)</span></a>
+<a href="lesson5.html" class="here">PowerPoint Prompt<span class="sm-sub">Lesson 5</span></a>
+</nav>
+</div>
+<div class="topnav"><div class="topnav-inner"><a class="brand" href="index.html">IA APLICADA À ARQUITETURA <span>· LESSON 5</span></a></div></div>
+<header class="hero"><div class="in"><p class="k">Lesson 5</p><h1>PowerPoint Prompt</h1></div></header>
+<main>
+<div class="guia-top">
+<h2>Guia de Estilos para Painéis de Arquitetura</h2>
+<a class="dl" href="lesson5/Guia_de_Paineis_de_Arquitetura_PT_FINAL.pdf" download>Descarregar PDF</a>
+</div>
+<div class="guia">
+<img src="lesson5/paginas/p-01.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 1" loading="eager">
+<img src="lesson5/paginas/p-02.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 2" loading="eager">
+<img src="lesson5/paginas/p-03.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 3" loading="lazy">
+<img src="lesson5/paginas/p-04.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 4" loading="lazy">
+<img src="lesson5/paginas/p-05.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 5" loading="lazy">
+<img src="lesson5/paginas/p-06.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 6" loading="lazy">
+<img src="lesson5/paginas/p-07.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 7" loading="lazy">
+<img src="lesson5/paginas/p-08.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 8" loading="lazy">
+<img src="lesson5/paginas/p-09.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 9" loading="lazy">
+<img src="lesson5/paginas/p-10.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 10" loading="lazy">
+<img src="lesson5/paginas/p-11.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 11" loading="lazy">
+<img src="lesson5/paginas/p-12.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 12" loading="lazy">
+<img src="lesson5/paginas/p-13.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 13" loading="lazy">
+<img src="lesson5/paginas/p-14.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 14" loading="lazy">
+<img src="lesson5/paginas/p-15.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 15" loading="lazy">
+<img src="lesson5/paginas/p-16.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 16" loading="lazy">
+<img src="lesson5/paginas/p-17.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 17" loading="lazy">
+<img src="lesson5/paginas/p-18.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 18" loading="lazy">
+<img src="lesson5/paginas/p-19.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 19" loading="lazy">
+<img src="lesson5/paginas/p-20.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 20" loading="lazy">
+<img src="lesson5/paginas/p-21.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 21" loading="lazy">
+<img src="lesson5/paginas/p-22.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 22" loading="lazy">
+<img src="lesson5/paginas/p-23.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 23" loading="lazy">
+<img src="lesson5/paginas/p-24.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 24" loading="lazy">
+<img src="lesson5/paginas/p-25.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 25" loading="lazy">
+<img src="lesson5/paginas/p-26.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 26" loading="lazy">
+<img src="lesson5/paginas/p-27.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 27" loading="lazy">
+<img src="lesson5/paginas/p-28.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 28" loading="lazy">
+<img src="lesson5/paginas/p-29.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 29" loading="lazy">
+<img src="lesson5/paginas/p-30.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 30" loading="lazy">
+<img src="lesson5/paginas/p-31.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 31" loading="lazy">
+<img src="lesson5/paginas/p-32.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 32" loading="lazy">
+<img src="lesson5/paginas/p-33.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 33" loading="lazy">
+<img src="lesson5/paginas/p-34.jpg" alt="Guia de Estilos para Painéis de Arquitetura — página 34" loading="lazy">
+</div>
+</main>
+<footer><p>© 2026 Grupo 2 — Inteligência Artificial Aplicada à Arquitetura · FAUL</p></footer>
+<script>
+// MENU HAMBÚRGUER: toque abre/fecha, clicar fora ou Esc fecha
+(function(){
+var sm=document.getElementById('sidemenu');if(!sm)return;
+var btn=sm.querySelector('.burger');
+function set(o){sm.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');}
+btn.addEventListener('click',function(e){e.stopPropagation();set(!sm.classList.contains('open'));});
+document.addEventListener('click',function(e){if(!sm.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+})();
+</script>
+</body>
+</html>
